@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Quantum Physics --- TD 6 Solutions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\braket}[1]{\langle #1 \rangle}
+\newcommand{\epsg}{\varepsilon_0}
+\newcommand{\rhat}{\hat{\mathbf r}}
+
+\title{\textbf{TD 6 --- Solutions\\[2mm] From the Hydrogen Atom to Helium}}
+\author{Course: Quantum Physics (end of Bachelor in Physics)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Part 16.1 --- Hydrogen atom}
+
+Throughout, $E_1=-13.6~\mathrm{eV}$ denotes the electronic ground-state energy of hydrogen and
+$a_0=4\pi\epsg\hbar^2/(me^2)$ the Bohr radius, so that $e^2/(4\pi\epsg a_0)=-2E_1$.
+
+\subsection{Section 16.1.1 --- Orbitals $1s$ and $2s$}
+
+\textbf{Question 1 --- Internal Hamiltonian, eigenenergies, degeneracy.}
+The atom is reduced to the relative motion of the electron in the electrostatic field of the (fixed, much heavier) proton. The internal Hamiltonian is the sum of the electron kinetic energy and the Coulomb attraction:
+\[
+\boxed{\ \hat H=-\frac{\hbar^2}{2m}\nabla^2-\frac{e^2}{4\pi\epsg\,r}\ }
+\]
+It is central, so it commutes with $\hat{\mathbf L}^2$ and $\hat L_z$: the eigenfunctions are
+$\Phi_{n\ell m_\ell}(\mathbf r)=R_{n\ell}(r)\,Y_{\ell m_\ell}(\theta,\varphi)$.
+
+Solving the radial eigenvalue equation (e.g.\ with $u(r)=rR(r)$) gives eigenvalues depending on $n$ only:
+\[
+\boxed{\ E_n=-\frac{me^4}{2(4\pi\epsg)^2\hbar^2}\,\frac{1}{n^2}=\frac{E_1}{n^2},\qquad n=1,2,3,\dots\ }
+\]
+i.e.\ $E_n=-13.6/n^2$~eV.
+
+\textbf{Degeneracy.} For fixed $n$, $\ell$ runs from $0$ to $n-1$ and, for each $\ell$, $m_\ell=-\ell,\dots,+\ell$:
+\[
+g_n=\sum_{\ell=0}^{n-1}(2\ell+1)=n^2.
+\]
+The energy levels are $n^2$-fold degenerate ($2n^2$ if the electron spin $\pm\tfrac12$ is included).
+
+\textbf{Question 2 --- Radial function $R_{10}$ and $Y_{00}$.}
+For the ground state ($n=1$, $\ell=0$) the radial function has no node and its asymptotic decay is fixed by the energy: at large $r$ the radial equation gives $R\propto e^{-\kappa r}$ with $\kappa=\sqrt{2m|E_1|}/\hbar=1/a_0$ (using $E_1=\hbar^2/2ma_0^2$). Hence, up to a normalization constant,
+\[
+\boxed{\ R_{10}(r)\propto e^{-r/a_0}\ }
+\]
+(the exact normalized form is $R_{10}=2a_0^{-3/2}e^{-r/a_0}$).
+
+For $\ell=m_\ell=0$ the spherical harmonic must be isotropic, $Y_{00}(\theta,\varphi)=\text{const}$, and normalized according to (16.4):
+\[
+\int\lvert Y_{00}\rvert^2\,d\Omega=4\pi\,\lvert Y_{00}\rvert^2=1
+\qquad\Longrightarrow\qquad
+\boxed{\ Y_{00}=\frac{1}{\sqrt{4\pi}}\ }
+\]
+
+\textbf{Question 3 --- Determining $b$ in $R_{20}(r)=A\,(b-r)\,e^{-r/2a_0}$ without calculation.}
+The exponential factor is already fixed: $E_2=E_1/4$ implies a decay length $1/\kappa_2=2a_0$, exactly the $e^{-r/2a_0}$ of (16.6). The only unknown is therefore the constant $b$, and the physical requirement not yet used is \textbf{orthogonality}: $R_{10}$ and $R_{20}$ are eigenfunctions of the same Hermitian Hamiltonian with \emph{different} eigenvalues ($n=1$ vs $n=2$), so they must be orthogonal:
+\[
+\int_0^\infty R_{10}(r)\,R_{20}(r)\,r^2\,dr=0
+\quad\Longleftrightarrow\quad
+\int_0^\infty (b-r)\,r^2\,e^{-3r/2a_0}\,dr=0 .
+\]
+With (16.5) this is a one-line check: writing $\alpha=3/2a_0$,
+$\int r^2e^{-\alpha r}dr=2/\alpha^3$ and $\int r^3e^{-\alpha r}dr=6/\alpha^4$, so $b\cdot 2/\alpha^3=6/\alpha^4$, i.e.
+\[
+\boxed{\ b=\frac{3}{\alpha}=2a_0\ }
+\]
+as quoted. (Equivalently: the $n=2$, $\ell=0$ radial function must have exactly $n-\ell-1=1$ node, and orthogonality to the nodeless ground state fixes its position at $r=2a_0$.)
+
+\subsection{Section 16.1.2 --- Orbitals $2p$}
+
+\textbf{Question 4 --- The orbital $Y_{10}$ and the name $2p_z$.}
+The angular function is $Y_{10}=\sqrt{3/4\pi}\,\cos\theta$. In the representation where the radius in the direction $(\theta,\varphi)$ is proportional to $\lvert Y_{10}(\theta,\varphi)\rvert$:
+\begin{itemize}
+\item $\lvert Y_{10}\rvert$ is maximal along the $+z$ axis ($\theta=0$) and along the $-z$ axis ($\theta=\pi$): the orbital consists of \textbf{two lobes along the $z$ axis};
+\item $\lvert Y_{10}\rvert$ vanishes on the $xy$-plane ($\theta=\pi/2$): this plane is a \textbf{nodal surface};
+\item there is no $\varphi$ dependence: the orbital is \textbf{rotationally symmetric about $z$}.
+\end{itemize}
+The orbital is therefore an axially symmetric dumbbell aligned with the $z$ axis. The name $2p_z$ follows from
+\[
+\cos\theta=\frac{z}{r}\ :\quad Y_{10}\propto\frac{z}{r},
+\]
+i.e.\ the angular part is proportional to the projection of the unit vector $\rhat$ on the $z$ axis; $n=2$ gives the principal label. More generally, a real $p$ orbital is labelled by the Cartesian axis along which it is elongated.
+
+\textbf{Question 5 --- Real combinations $2p_x$ and $2p_y$.}
+Take the two combinations
+\[
+\boxed{\ \frac{1}{\sqrt2}\big(Y_{11}+Y_{1,-1}\big)=\sqrt{\frac{3}{4\pi}}\,\sin\theta\cos\varphi\ }\qquad
+\boxed{\ \frac{1}{i\sqrt2}\big(Y_{11}-Y_{1,-1}\big)=\sqrt{\frac{3}{4\pi}}\,\sin\theta\sin\varphi\ }
+\]
+Both are real. They are normalized: the transformation from $\{Y_{11},Y_{1,-1}\}$ to these two functions is unitary (a rotation by $\pi/4$ plus a phase), and $\{Y_{11},Y_{1,-1}\}$ are orthonormal --- or directly, e.g.
+\[
+\int\Big|\sqrt{\tfrac{3}{4\pi}}\sin\theta\cos\varphi\Big|^2 d\Omega
+=\tfrac{3}{4\pi}\Big(\int_0^\pi\sin^3\theta\,d\theta\Big)\Big(\int_0^{2\pi}\cos^2\varphi\,d\varphi\Big)
+=\tfrac{3}{4\pi}\cdot\tfrac43\cdot\pi=1 .
+\]
+Using $x/r=\sin\theta\cos\varphi$ and $y/r=\sin\theta\sin\varphi$:
+\[
+p_x\propto \frac{x}{r},\qquad p_y\propto\frac{y}{r},\qquad p_z\propto\frac{z}{r}.
+\]
+Each real combination has exactly the same symmetry as $Y_{10}$: two lobes along an axis, separated by a nodal plane through the nucleus, with no additional structure. The only change is the \emph{orientation} of the axis: $x$ for the first combination ($\cos\varphi\propto x$), $y$ for the second ($\sin\varphi\propto y$), $z$ for $Y_{10}$. Hence the notation
+\[
+\boxed{\ 2p_x,\quad 2p_y,\quad 2p_z\ }
+\]
+for the three real orbitals spanning the $\ell=1$ subspace. (Note: $Y_{1,\pm1}\propto e^{\pm i\varphi}$ are the states of definite $L_z=\pm\hbar$; the real orbitals are coherent superpositions of them, better adapted to a Cartesian description.)
+
+\section{Part 16.2 --- Hydrogen-like ion}
+
+\textbf{Question 6 --- Hamiltonian, scaling, ground state.}
+For one electron in the field of a nucleus of charge $+Ze$:
+\[
+\boxed{\ \hat H_Z=-\frac{\hbar^2}{2m}\nabla^2-\frac{Ze^2}{4\pi\epsg\,r}\ }
+\]
+\emph{Spatial scaling.} Let $\boldsymbol\rho=Z\,\mathbf r$ and $\phi_Z(\mathbf r)=Z^{3/2}\,\phi_1^{\mathrm H}(Z\mathbf r)$, where $\phi_1^{\mathrm H}$ is any hydrogen eigenfunction (the factor $Z^{3/2}$ preserves normalization, since $d^3r=d^3\rho/Z^3$). Acting on such a function,
+\[
+\hat H_Z\,\phi_Z(\mathbf r)
+=Z^2\left[-\frac{\hbar^2}{2m}\nabla_\rho^2-\frac{e^2}{4\pi\epsg\,\rho}\right]\phi_1^{\mathrm H}(\boldsymbol\rho)
+=Z^2\,\hat H_{\mathrm H}\,\phi_1^{\mathrm H}(\boldsymbol\rho),
+\]
+so every hydrogen eigenfunction $\phi_n^{\mathrm H}$ generates an eigenfunction of $\hat H_Z$ with an energy multiplied by $Z^2$. The complete spectrum is therefore
+\[
+E_n^Z=Z^2\,E_n^{\mathrm H}=\frac{Z^2E_1}{n^2},
+\]
+obtained without solving any new equation. \textbf{Ground state:}
+\[
+\boxed{\ \phi_Z(r)=\sqrt{\frac{Z^3}{\pi a_0^3}}\;e^{-Zr/a_0}\ },
+\qquad
+\boxed{\ E_1^Z=Z^2E_1=-Z^2\cdot 13.6~\mathrm{eV}\ }
+\]
+(the Bohr radius shrinks as $a_0/Z$: the electron is drawn closer to the more charged nucleus). Examples: $\mathrm{He}^+$ ($Z=2$): $-54.4$~eV; $\mathrm{Li}^{2+}$ ($Z=3$): $-122.4$~eV.
+
+\section{Part 16.3 --- Two-electron system: the helium atom}
+
+\textbf{Question 7 --- Hamiltonian of helium ($Z=2$).}
+With the nucleus fixed at the origin, two electrons at $\mathbf r_1,\mathbf r_2$:
+\[
+\hat H=\sum_{i=1}^{2}\left[-\frac{\hbar^2}{2m}\nabla_i^2-\frac{2e^2}{4\pi\epsg\,r_i}\right]
++\frac{e^2}{4\pi\epsg\,r_{12}},
+\qquad r_{12}=\lvert\mathbf r_1-\mathbf r_2\rvert .
+\]
+Denoting by $\hat H_1$ (as in the statement) the electron--electron interaction term,
+\[
+\boxed{\ \hat H=\hat H_0+\hat H_1\ }\qquad
+\hat H_0=\sum_{i=1}^{2}\left[-\frac{\hbar^2}{2m}\nabla_i^2-\frac{2e^2}{4\pi\epsg\,r_i}\right]
+=h(1)+h(2),\qquad
+\hat H_1=\frac{e^2}{4\pi\epsg\,r_{12}},
+\]
+where $h(i)$ is exactly the hydrogen-like Hamiltonian of Question 6 with $Z=2$: $\hat H_0$ describes two \emph{independent} electrons.
+
+\subsection{Section 16.3.1 --- Independent-electron model}
+
+\textbf{Question 8 --- Ground state of $\hat H_0$.}
+Neglecting spin, the ground state of $\hat H_0$ puts \emph{both} electrons in the lowest orbital $\phi_Z$ of Question 6 ($Z=2$):
+\[
+\boxed{\ \Phi_0(\mathbf r_1,\mathbf r_2)=\phi_Z(\mathbf r_1)\,\phi_Z(\mathbf r_2)
+=\frac{Z^3}{\pi a_0^3}\,e^{-Z(r_1+r_2)/a_0}\Big|_{Z=2}\ }
+\]
+Since $\hat H_0=h(1)+h(2)$ and $h\,\phi_Z=E_1^Z\,\phi_Z$:
+\[
+\hat H_0\,\Phi_0=2E_1^Z\,\Phi_0
+\qquad\Longrightarrow\qquad
+\boxed{\ E_0=2Z^2E_{\mathrm H}\ }
+\]
+with $E_{\mathrm H}=E_1=-13.6$~eV the electronic ground-state energy of hydrogen. Numerically, for $Z=2$:
+\[
+E_0=8E_{\mathrm H}=8\times(-13.6)~\mathrm{eV}=\boxed{-108.9~\mathrm{eV}\ (\approx-109~\mathrm{eV})}.
+\]
+This is far below the experimental value ($-78.99$~eV): the model ignores the mutual repulsion of the two electrons, which raises the energy.
+
+\subsection{Section 16.3.2 --- Variational method}
+
+\textbf{Question 9 --- Optimal $\lambda$ and variational energy.}
+The trial state (16.10) is the product of two $1s$-like orbitals with an \emph{effective} inverse Bohr radius $\lambda/a_0$ (it reduces to the exact $\hat H_0$ ground state for $\lambda=Z=2$). Minimize
+\[
+\langle\hat H\rangle(\lambda)=-2E_{\mathrm H}\left(\lambda^2-\frac{27}{8}\lambda\right)
+\qquad\Longrightarrow\qquad
+\frac{d\langle\hat H\rangle}{d\lambda}=-2E_{\mathrm H}\left(2\lambda-\frac{27}{8}\right)=0 .
+\]
+\[
+\boxed{\ \lambda^\ast=\frac{27}{16}=1.69\ }
+\]
+(The second derivative is $-4E_{\mathrm H}>0$: it is indeed a minimum.) Substituting, using $\lambda^{\ast2}-\tfrac{27}{8}\lambda^\ast=\tfrac{729}{256}-\tfrac{729}{128}=-\tfrac{729}{256}$:
+\[
+\boxed{\ E(\lambda^\ast)=-2E_{\mathrm H}\left(-\frac{729}{256}\right)=\frac{729}{128}\,E_{\mathrm H}\approx 5.70\,E_{\mathrm H}\ }
+\]
+
+\emph{Interpretation.} Since $E_{\mathrm H}<0$, $E(\lambda^\ast)\approx-77.5$~eV. Two lessons:
+\begin{itemize}
+\item $\lambda^\ast=1.69<Z=2$: each electron moves as if attracted by an \emph{effective} charge $Z_{\mathrm{eff}}=\lambda^\ast<2$. Physically, each electron \textbf{screens} the nucleus for the other --- neither electron feels the full charge $+2e$. The electrons are less tightly bound than in the independent-electron model (which had $E_0=-108.9$~eV, much too negative).
+\item By the variational principle, $E_0\le E(\lambda^\ast)\le E_{\mathrm{exact}}$: including the repulsion $\hat H_1$ through a variational ansatz lifts the energy from $-108.9$~eV towards the true value from below.
+\end{itemize}
+
+\textbf{Question 10 --- Numerical value and comparison with experiment.}
+\[
+E(\lambda^\ast)=\frac{729}{128}\,E_{\mathrm H}=5.6953\times(-13.6057~\mathrm{eV})=\boxed{-77.5~\mathrm{eV}\ }
+\]
+to be compared with the experimental ground-state energy of helium, $-78.99$~eV:
+\[
+\Delta E=E(\lambda^\ast)-E_{\mathrm{exp}}\approx+1.5~\mathrm{eV},
+\qquad\text{relative error}\approx 1.9\%.
+\]
+An excellent result for so simple an ansatz: a single variational parameter captures most of the physics (screening). The remaining ${\sim}1.5$~eV is essentially the \emph{correlation energy}: the true wavefunction is not a product --- the two electrons avoid each other, keeping $r_{12}$ larger than the ansatz assumes. (Consistency check: the variational first ionization energy $E(\mathrm{He})-E(\mathrm{He}^+)= -77.5-(-54.4)=-23.1$~eV, close to the measured $24.6$~eV.)
+
+\subsection{Section 16.3.3 --- Taking electron spin into account}
+
+\textbf{Question 11 --- Spin function and total spin.}
+Electrons are fermions: the total wavefunction
+$\Psi(X_1,X_2)=\Phi(\mathbf r_1,\mathbf r_2)\,\chi(m_{s1},m_{s2})$
+must be \textbf{antisymmetric} under exchange of the two electrons,
+\[
+\Psi(X_1,X_2)=-\Psi(X_2,X_1).
+\]
+Here both electrons occupy the same orbital, so $\Phi(\mathbf r_1,\mathbf r_2)=\phi(\mathbf r_1)\phi(\mathbf r_2)$ is manifestly \emph{symmetric}. The spin part must therefore be \emph{antisymmetric}. With $\alpha(i)$ ($m_s=+1/2$) and $\beta(i)$ ($m_s=-1/2$), the (normalized) antisymmetric combination of $\ket{\uparrow\downarrow}$ and $\ket{\downarrow\uparrow}$ is
+\[
+\boxed{\ \chi=\frac{1}{\sqrt2}\Big[\alpha(1)\beta(2)-\beta(1)\alpha(2)\Big]\ }
+\]
+(the states $\ket{\uparrow\uparrow}$ and $\ket{\downarrow\downarrow}$ are symmetric and are thus excluded). This is the \textbf{singlet} state: it is the eigenstate of $\hat S^2$ with
+\[
+\boxed{\ S=0\ }
+\]
+(total spin zero, $m_S=0$). The helium ground state is a spin singlet, $1s^2\,{}^1S_0$.
+
+\textbf{Question 12 --- Does spin change the energy?}
+\emph{No.} The Hamiltonian $\hat H=\hat H_0+\hat H_1$ is purely electrostatic: it contains \emph{no} spin operator, so spin and space decouple,
+\[
+\langle\Psi\lvert\hat H\rvert\Psi\rangle
+=\langle\Phi\lvert\hat H\rvert\Phi\rangle\,\langle\chi\lvert\chi\rangle
+=\langle\Phi\lvert\hat H\rvert\Phi\rangle ,
+\]
+and the energy keeps its value $\tfrac{729}{128}E_{\mathrm H}\approx-77.5$~eV. Spin enters only through the \emph{Pauli principle}, which dictates \emph{which} spatial symmetry can be occupied (here: the symmetric product with the singlet spin state). In this model the energy is unchanged; spin-dependent energy splittings (exchange, spin--orbit, magnetic interactions) would only appear beyond this Hamiltonian --- e.g.\ for excited configurations such as $1s\,2s$, where the electron--electron term distinguishes symmetric and antisymmetric spatial states.
+
+\section*{Appendix --- Derivation of the variational expression (16.11)}
+
+For the $1s$-like orbital $\phi_\lambda(\mathbf r)=\pi^{-1/2}(\lambda/a_0)^{3/2}e^{-\lambda r/a_0}$ one needs two standard expectation values, obtained from (16.5):
+\[
+\Big\langle\frac{1}{r}\Big\rangle_\lambda=\frac{\lambda}{a_0},
+\qquad
+\Big\langle\frac{1}{r_{12}}\Big\rangle_{\lambda\lambda}
+=\frac{5}{8}\,\frac{\lambda}{a_0}
+\quad(\text{classical result for two }1s\text{ charge clouds}).
+\]
+Then, per electron, with $e^2/(4\pi\epsg a_0)=-2E_{\mathrm H}$:
+\[
+\langle T\rangle=\lambda^2\lvert E_{\mathrm H}\rvert,\qquad
+\langle V_{\mathrm{nuc}}\rangle=-Z\lambda\,\frac{e^2}{4\pi\epsg a_0}\cdot\frac{Z}{Z}
+=-2\lambda\lvert E_{\mathrm H}\rvert\ \ (Z=2),
+\]
+so that
+\[
+\langle\hat H\rangle=2\lvert E_{\mathrm H}\rvert(\lambda^2-4\lambda)+\frac{5}{4}\lambda\lvert E_{\mathrm H}\rvert
+=\lvert E_{\mathrm H}\rvert\left(2\lambda^2-\frac{27}{4}\lambda\right)
+=-2E_{\mathrm H}\left(\lambda^2-\frac{27}{8}\lambda\right),
+\]
+which is exactly (16.11).
+
+\section*{Appendix --- Numerical values used}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value}\\
+\midrule
+$E_{\mathrm H}=E_1$ (hydrogen ground state) & $-13.6~\mathrm{eV}$ ($-13.6057$~eV)\\
+$a_0$ (Bohr radius) & $0.529$~\AA\\
+$Y_{00}$ & $1/\sqrt{4\pi}$\\
+$b$ in $R_{20}$ (orthogonality) & $2a_0$\\
+$E_1^Z$ (hydrogen-like ion) & $-Z^2\times13.6~\mathrm{eV}$\\
+$E_0$ (independent electrons, $Z=2$) & $8E_{\mathrm H}=-108.9~\mathrm{eV}$\\
+$\lambda^\ast$ (variational) & $27/16=1.6875$\\
+$E(\lambda^\ast)$ & $(729/128)E_{\mathrm H}=-77.5~\mathrm{eV}$\\
+Experiment (He ground state) & $-78.99~\mathrm{eV}$ \ (error ${\approx}1.9\%$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
